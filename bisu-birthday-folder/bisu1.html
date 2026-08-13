@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday My Love Bisu 💖</title>
+  <style>
+    :root {
+      --bg-color: #ffe6ea;
+      --card-bg: #ffffff;
+      --primary: #ff4b72;
+      --text-color: #5a3e43;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Heart Background */
+    .heart-bg {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      width: 90%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(255, 75, 114, 0.2);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out forwards;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+      line-height: 1.4;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 4px 10px rgba(255, 75, 114, 0.3);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Profile Image Style */
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary);
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Step 1: Dodging Button Group */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      position: relative;
+      min-height: 50px;
+    }
+
+    /* Step 2: Balloon Game */
+    .balloon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .balloon {
+      background: #ff85a2;
+      color: white;
+      height: 80px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s;
+    }
+
+    .balloon.popped {
+      visibility: hidden;
+    }
+
+    /* Step 3: Cake Candle */
+    .cake {
+      font-size: 5rem;
+      cursor: pointer;
+      margin: 10px 0;
+      display: inline-block;
+    }
+
+    /* Step 4: Photo Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .photo-card {
+      background: #fff0f3;
+      padding: 8px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .photo-card p {
+      font-size: 0.85rem;
+      margin: 5px 0 0 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Step 5: Letter Box */
+    .letter-box {
+      background: #fff5f7;
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: left;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Step 6: Gift Box */
+    .gift-box {
+      font-size: 4rem;
+      cursor: pointer;
+      animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music (Audio Player) -->
+  <audio id="bgMusic" loop hidden>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Background Hearts Container -->
+  <div id="heartContainer"></div>
+
+  <div class="container">
+    
+    <!-- STEP 1: Main Welcome Screen -->
+    <div class="step active" id="step1">
+      <!-- Profile Picture -->
+      <img src="her-profile.jpg" alt="My Love" class="profile-img">
+      <h2>Happy Birthday, My Sweetheart! 🎂</h2>
+      <p>Are you excited to see your special surprise?</p>
+      <div class="btn-group">
+        <button class="btn" onclick="nextStep(2)">YES! ❤️</button>
+        <button class="btn" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">NO 😜</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Balloon Pop Game -->
+    <div class="step" id="step2">
+      <h2>Pop All 4 Balloons! 🎈</h2>
+      <p id="balloonCount">0/4 Popped</p>
+      <div class="balloon-grid">
+        <!-- Change the text in quotes for custom pop messages -->
+        <div class="balloon" onclick="popBalloon(this, 'You')">🎈</div>
+        <div class="balloon" onclick="popBalloon(this, 'Are')">🎈</div>
+        <div class="balloon" onclick="popBalloon(this, 'My')">🎈</div>
+        <div class="balloon" onclick="popBalloon(this, 'World! ✨')">🎈</div>
+      </div>
+      <div id="revealedText" style="font-size: 1.2rem; font-weight: bold; color: var(--primary); min-height: 30px;"></div>
+      <button class="btn" id="balloonNextBtn" style="display:none; margin-top: 15px;" onclick="nextStep(3)">Next Surprise ✨</button>
+    </div>
+
+    <!-- STEP 3: Blow Candle -->
+    <div class="step" id="step3">
+      <h2>Make a Wish! 🕯️</h2>
+      <p>Tap the cake to blow out the candle and make your wish.</p>
+      <div class="cake" id="cakeEmoji" onclick="blowCandle()">🎂</div>
+      <p id="wishStatus" style="font-weight: bold; color: var(--primary);"></p>
+      <button class="btn" id="candleNextBtn" style="display:none;" onclick="nextStep(4)">See Memories 📸</button>
+    </div>
+
+    <!-- STEP 4: Photo Gallery Grid -->
+    <div class="step" id="step4">
+      <h2>Our Favorite Memories 📸</h2>
+      <div class="gallery-grid">
+        <div class="photo-card">
+          <img src="photo1.jpg" alt="Memory 1">
+          <p>First Date ❤️</p>
+        </div>
+        <div class="photo-card">
+          <img src="photo2.jpg" alt="Memory 2">
+          <p>Cute Moments 🌸</p>
+        </div>
+        <div class="photo-card">
+          <img src="photo3.jpg" alt="Memory 3">
+          <p>Best Trip ✈️</p>
+        </div>
+        <div class="photo-card">
+          <img src="photo4.jpg" alt="Memory 4">
+          <p>Forever Us 💖</p>
+        </div>
+      </div>
+      <button class="btn" onclick="nextStep(5)">Read Letter 💌</button>
+    </div>
+
+    <!-- STEP 5: Personalized Love Letter -->
+    <div class="step" id="step5">
+      <h2>A Message From My Heart 💌</h2>
+      <div class="letter-box">
+        <p>Dear Birthday Girl,</p><br>
+        <p>Happy Birthday to the most special person in my life! You bring so much light, joy, and warmth into every day.</p><br>
+        <p>Thank you for all the laughter, the incredible memories, and for just being you. I'm so grateful to have you by my side.</p><br>
+        <p>With all my love forever and always! 💕</p>
+      </div>
+      <br>
+      <button class="btn" onclick="nextStep(6)">One Final Surprise... 🎁</button>
+    </div>
+
+    <!-- STEP 6: Final Gift Box -->
+    <div class="step" id="step6">
+      <h2>Tap to Open Your Gift! 🎁</h2>
+      <div class="gift-box" id="giftIcon" onclick="openGift()">🎁</div>
+      <div id="giftContent" style="display:none; margin-top: 15px;">
+        <h2>🎉 HAPPY BIRTHDAY! 🎉</h2>
+        <p>I love you to the moon and back! ❤️</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Background Hearts Generator
+    function createHearts() {
+      const container = document.getElementById('heartContainer');
+      const heart = document.createElement('div');
+      heart.classList.add('heart-bg');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHearts, 500);
+
+    // Step Navigation & Playing Music
+    function nextStep(stepNumber) {
+      // Plays background music on first tap
+      const music = document.getElementById('bgMusic');
+      if (music.paused) {
+        music.play().catch(e => console.log("Audio play deferred"));
+      }
+
+      document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+      document.getElementById('step' + stepNumber).classList.add('active');
+    }
+
+    // Step 1: Dodging Button
+    function moveButton() {
+      const btn = document.getElementById('noBtn');
+      const x = Math.random() * (window.innerWidth - 100) - (window.innerWidth / 2 - 50);
+      const y = Math.random() * (window.innerHeight - 100) - (window.innerHeight / 2 - 50);
+      btn.style.position = 'absolute';
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // Step 2: Balloon Pop Game
+    let poppedCount = 0;
+    let messageParts = [];
+    function popBalloon(element, word) {
+      if (!element.classList.contains('popped')) {
+        element.classList.add('popped');
+        poppedCount++;
+        messageParts.push(word);
+        document.getElementById('balloonCount').innerText = `${poppedCount}/4 Popped`;
+        document.getElementById('revealedText').innerText = messageParts.join(' ');
+        
+        if (poppedCount === 4) {
+          document.getElementById('balloonNextBtn').style.display = 'inline-block';
+        }
+      }
+    }
+
+    // Step 3: Blow Candle
+    function blowCandle() {
+      document.getElementById('cakeEmoji').innerText = '🍰';
+      document.getElementById('wishStatus').innerText = 'Wish Made! ✨';
+      document.getElementById('candleNextBtn').style.display = 'inline-block';
+    }
+
+    // Step 6: Open Final Gift
+    function openGift() {
+      document.getElementById('giftIcon').innerText = '💖';
+      document.getElementById('giftIcon').style.animation = 'none';
+      document.getElementById('giftContent').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
